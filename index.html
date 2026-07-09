@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>ぺたぺた ひらがな</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF6E3;
+  --card:#FFFFFF;
+  --ink:#3A3F5C;
+  --ink-soft:#8B8FA8;
+  --coral:#FF6B6B;
+  --coral-dark:#E14F4F;
+  --teal:#22B8AA;
+  --teal-dark:#149286;
+  --sun:#FFC94A;
+  --sun-dark:#E8A81E;
+  --lav:#8E9BEF;
+  --lav-dark:#6C7BE0;
+  --wood:#F3E8CF;
+  --frame:#4A4F73;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none;}
+html,body{margin:0; padding:0; height:100%;}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(#FFE9B8 12%, transparent 13%);
+  background-size:46px 46px;
+  color:var(--ink);
+  font-family:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN','ヒラギノ丸ゴ ProN W4','Yu Gothic','メイリオ',sans-serif;
+  font-weight:700;
+  display:flex; justify-content:center;
+}
+#app{width:100%; max-width:520px; min-height:100dvh; padding:16px 14px 28px; display:flex; flex-direction:column;}
+
+/* ---------- 共通 ---------- */
+.btn{
+  font-family:inherit; font-weight:800; color:#fff; border:none; cursor:pointer;
+  border-radius:20px; padding:14px 20px; font-size:20px;
+  transition:transform .08s ease;
+}
+.btn:active{transform:translateY(4px);}
+.btn:focus-visible{outline:4px solid var(--lav); outline-offset:2px;}
+.btn.coral{background:var(--coral); box-shadow:0 5px 0 var(--coral-dark);}
+.btn.coral:active{box-shadow:0 1px 0 var(--coral-dark);}
+.btn.teal{background:var(--teal); box-shadow:0 5px 0 var(--teal-dark);}
+.btn.teal:active{box-shadow:0 1px 0 var(--teal-dark);}
+.btn.sun{background:var(--sun); color:#7A5800; box-shadow:0 5px 0 var(--sun-dark);}
+.btn.sun:active{box-shadow:0 1px 0 var(--sun-dark);}
+.btn.ghosty{background:#fff; color:var(--ink); box-shadow:0 5px 0 #D8D2C2; border:2px solid #EFE7D2;}
+.btn.ghosty:active{box-shadow:0 1px 0 #D8D2C2;}
+.btn:disabled{opacity:.45; pointer-events:none;}
+.card{background:var(--card); border-radius:26px; box-shadow:0 6px 0 rgba(74,79,115,.10); padding:18px;}
+
+.top-nav{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+.back-btn{
+  width:44px; height:44px; border-radius:16px; border:none; background:#fff; cursor:pointer;
+  font-size:20px; color:var(--ink); box-shadow:0 4px 0 rgba(74,79,115,.12); font-family:inherit; font-weight:800;
+}
+.back-btn:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(74,79,115,.12);}
+.top-nav h2{margin:0; font-size:22px;}
+
+/* ---------- ホーム ---------- */
+.home-hero{text-align:center; padding:26px 0 10px;}
+.home-hero .mascot{font-size:56px; display:inline-block; animation:bob 2.4s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg);}50%{transform:translateY(-8px) rotate(4deg);}}
+.home-title{font-size:32px; font-weight:800; letter-spacing:.06em; margin:6px 0 2px;}
+.home-title .peta{color:var(--coral);}
+.home-sub{color:var(--ink-soft); font-size:14px; margin-bottom:18px;}
+.mode-grid{display:flex; flex-direction:column; gap:14px;}
+.mode-btn{
+  display:flex; align-items:center; gap:14px; text-align:left;
+  background:var(--card); border:none; border-radius:22px; padding:16px; cursor:pointer;
+  font-family:inherit; transition:transform .08s; box-shadow:0 5px 0 rgba(74,79,115,.12);
+}
+.mode-btn:active{transform:translateY(4px); box-shadow:0 1px 0 rgba(74,79,115,.12);}
+.mode-btn:focus-visible{outline:4px solid var(--lav); outline-offset:2px;}
+.mode-icon{
+  width:60px; height:60px; border-radius:18px; flex:none; display:flex; align-items:center; justify-content:center;
+  font-size:30px; color:#fff; font-weight:800;
+}
+.mode-name{font-size:22px; font-weight:800; color:var(--ink);}
+.mode-desc{font-size:13px; color:var(--ink-soft); font-weight:700; margin-top:2px;}
+.mode-progress{font-size:12px; color:var(--sun-dark); font-weight:800; margin-top:4px;}
+
+/* ---------- ぎょう(行) えらび ---------- */
+.row-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:6px;}
+.row-tile{
+  background:#fff; border:none; border-radius:22px; padding:16px 8px; cursor:pointer;
+  font-family:inherit; box-shadow:0 5px 0 rgba(74,79,115,.12); transition:transform .08s;
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+}
+.row-tile:active{transform:translateY(4px); box-shadow:0 1px 0 rgba(74,79,115,.12);}
+.row-tile:focus-visible{outline:4px solid var(--lav); outline-offset:2px;}
+.row-tile .row-big{
+  width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:28px; color:#fff; font-weight:800;
+}
+.row-tile .row-label{font-size:13px; font-weight:800; color:var(--ink); margin-top:2px;}
+.row-tile .row-status{font-size:13px; letter-spacing:1px;}
+
+/* ---------- フラッシュカード ---------- */
+.flash-wrap{display:flex; flex-direction:column; align-items:center; gap:14px; padding:10px 0;}
+.flash-card{
+  width:100%; max-width:320px; background:#fff; border-radius:28px; padding:26px 20px;
+  box-shadow:0 8px 0 rgba(74,79,115,.12); text-align:center;
+}
+.flash-char{font-size:110px; font-weight:800; line-height:1; color:var(--ink);}
+.flash-emoji{font-size:44px; margin-top:6px;}
+.flash-word{font-size:20px; font-weight:800; color:var(--coral); margin-top:4px;}
+.flash-note{font-size:15px; color:var(--ink-soft); margin-top:4px;}
+.speak-btn{
+  width:64px; height:64px; border-radius:50%; border:none; background:var(--sun); color:#7A5800;
+  font-size:28px; cursor:pointer; box-shadow:0 5px 0 var(--sun-dark); font-family:inherit;
+}
+.speak-btn:active{transform:translateY(4px); box-shadow:0 1px 0 var(--sun-dark);}
+.flash-nav{display:flex; gap:10px; width:100%; max-width:320px;}
+.flash-nav .btn{flex:1;}
+.flash-dots{display:flex; gap:6px; justify-content:center;}
+.fdot{width:10px; height:10px; border-radius:50%; background:#E7DEC8;}
+.fdot.done{background:var(--teal);}
+.fdot.now{background:var(--sun); transform:scale(1.3);}
+
+/* ---------- クイズ ---------- */
+.quiz-head{display:flex; align-items:center; gap:10px; margin-bottom:10px;}
+.progress{flex:1; display:flex; gap:5px; justify-content:center;}
+.pdot{width:12px; height:12px; border-radius:50%; background:#E7DEC8;}
+.pdot.done{background:var(--teal);}
+.pdot.now{background:var(--sun); transform:scale(1.25);}
+.quiz-prompt{
+  background:#fff; border-radius:24px; padding:22px 12px; text-align:center;
+  box-shadow:0 6px 0 rgba(74,79,115,.10); margin-bottom:16px;
+}
+.quiz-prompt-label{font-size:15px; color:var(--ink-soft); margin-bottom:10px;}
+.choice-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+.choice-btn{
+  background:#fff; border:none; border-radius:22px; padding:22px 8px; font-size:48px; font-weight:800;
+  color:var(--ink); cursor:pointer; box-shadow:0 5px 0 rgba(74,79,115,.12); font-family:inherit;
+  transition:transform .08s;
+}
+.choice-btn:active{transform:translateY(4px); box-shadow:0 1px 0 rgba(74,79,115,.12);}
+.choice-btn:focus-visible{outline:4px solid var(--lav); outline-offset:2px;}
+.choice-btn:disabled{opacity:.5;}
+.choice-btn.correct{background:#DDF6F1; box-shadow:0 5px 0 var(--teal-dark); color:var(--teal-dark);}
+.choice-btn.wrong{background:#FFE3E3; box-shadow:0 5px 0 var(--coral-dark); color:var(--coral-dark);}
+
+/* ---------- なぞりがき ---------- */
+.trace-wrap{display:flex; flex-direction:column; align-items:center; gap:14px;}
+.trace-stage{position:relative; width:280px; height:280px; background:#fff; border-radius:28px; box-shadow:0 6px 0 rgba(74,79,115,.10); overflow:hidden;}
+.trace-guide{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:210px; font-weight:800; color:#EDE4CB; pointer-events:none; user-select:none;
+}
+.trace-canvas{position:absolute; inset:0; touch-action:none;}
+.trace-word{font-size:18px; color:var(--ink-soft); font-weight:800; text-align:center;}
+.trace-word b{color:var(--coral); font-size:20px;}
+.trace-actions{display:flex; gap:10px; width:100%; max-width:280px;}
+.trace-actions .btn{flex:1; font-size:17px; padding:12px 10px;}
+
+/* ---------- フィードバック ---------- */
+.fb{
+  position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  background:rgba(255,246,227,.88); z-index:50; animation:fadein .15s ease;
+}
+@keyframes fadein{from{opacity:0;}to{opacity:1;}}
+.fb-mark{font-size:100px; line-height:1; animation:pop .35s cubic-bezier(.2,1.6,.4,1);}
+@keyframes pop{from{transform:scale(.2);}to{transform:scale(1);}}
+.fb-msg{font-size:28px; font-weight:800; margin-top:8px;}
+.fb .star{
+  position:absolute; left:50%; top:45%; font-size:26px; pointer-events:none;
+  animation:fly .9s ease-out forwards;
+}
+@keyframes fly{
+  from{transform:translate(0,0) scale(.4) rotate(0deg); opacity:1;}
+  to{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(220deg); opacity:0;}
+}
+
+/* ---------- けっか ---------- */
+.result{text-align:center; padding-top:30px;}
+.result .big-stars{font-size:54px; letter-spacing:6px; margin:14px 0;}
+.result .big-stars span{display:inline-block; animation:pop .5s cubic-bezier(.2,1.6,.4,1) backwards;}
+.result .big-stars span:nth-child(2){animation-delay:.18s;}
+.result .big-stars span:nth-child(3){animation-delay:.36s;}
+.result-msg{font-size:26px; font-weight:800;}
+.result-score{font-size:17px; color:var(--ink-soft); margin:10px 0 26px;}
+.result .btn{display:block; width:100%; margin-top:12px;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important;}
+}
+</style>
+</head>
+<body>
+<div id="app"><div id="screen"></div></div>
+
+<script>
+'use strict';
+
+/* ================= ほぞん ================= */
+const STORE_KEY = 'petapeta_hiragana_v1';
+function loadStore(){
+  try{ const raw = localStorage.getItem(STORE_KEY); if(raw) return JSON.parse(raw); }catch(e){}
+  return { quizBest:{}, traceDone:{}, readBest:{}, mixBest:0, wordBest:0, sentBest:0 };
+}
+function saveStore(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(DB)); }catch(e){} }
+const DB = loadStore();
+if(!DB.readBest) DB.readBest = {};
+if(!DB.mixBest) DB.mixBest = 0;
+if(!DB.wordBest) DB.wordBest = 0;
+if(!DB.sentBest) DB.sentBest = 0;
+if(!DB.quizBest) DB.quizBest = {};
+if(!DB.traceDone) DB.traceDone = {};
+
+/* ================= もじ データ ================= */
+const GOJUON = [
+  { key:'a', color:'var(--coral)', chars:[
+    {ch:'あ',word:'あり',emoji:'🐜'},{ch:'い',word:'いぬ',emoji:'🐶'},
+    {ch:'う',word:'うさぎ',emoji:'🐰'},{ch:'え',word:'えんぴつ',emoji:'✏️'},
+    {ch:'お',word:'おにぎり',emoji:'🍙'} ]},
+  { key:'ka', color:'var(--teal)', chars:[
+    {ch:'か',word:'かに',emoji:'🦀'},{ch:'き',word:'きりん',emoji:'🦒'},
+    {ch:'く',word:'くつ',emoji:'👟'},{ch:'け',word:'けむし',emoji:'🐛'},
+    {ch:'こ',word:'こおり',emoji:'🧊'} ]},
+  { key:'sa', color:'var(--sun)', chars:[
+    {ch:'さ',word:'さかな',emoji:'🐟'},{ch:'し',word:'しか',emoji:'🦌'},
+    {ch:'す',word:'すいか',emoji:'🍉'},{ch:'せ',word:'せみ',emoji:'🦗'},
+    {ch:'そ',word:'そら',emoji:'☁️'} ]},
+  { key:'ta', color:'var(--lav)', chars:[
+    {ch:'た',word:'たまご',emoji:'🥚'},{ch:'ち',word:'ちょう',emoji:'🦋'},
+    {ch:'つ',word:'つき',emoji:'🌙'},{ch:'て',word:'てがみ',emoji:'✉️'},
+    {ch:'と',word:'とけい',emoji:'⏰'} ]},
+  { key:'na', color:'var(--coral)', chars:[
+    {ch:'な',word:'なす',emoji:'🍆'},{ch:'に',word:'にじ',emoji:'🌈'},
+    {ch:'ぬ',word:'ぬいぐるみ',emoji:'🧸'},{ch:'ね',word:'ねこ',emoji:'🐱'},
+    {ch:'の',word:'のはら',emoji:'🌾'} ]},
+  { key:'ha', color:'var(--teal)', chars:[
+    {ch:'は',word:'はな',emoji:'🌸'},{ch:'ひ',word:'ひこうき',emoji:'✈️'},
+    {ch:'ふ',word:'ふうせん',emoji:'🎈'},{ch:'へ',word:'へび',emoji:'🐍'},
+    {ch:'ほ',word:'ほし',emoji:'⭐'} ]},
+  { key:'ma', color:'var(--sun)', chars:[
+    {ch:'ま',word:'まど',emoji:'🪟'},{ch:'み',word:'みみ',emoji:'👂'},
+    {ch:'む',word:'むし',emoji:'🐞'},{ch:'め',word:'めがね',emoji:'👓'},
+    {ch:'も',word:'もも',emoji:'🍑'} ]},
+  { key:'ya', color:'var(--lav)', chars:[
+    {ch:'や',word:'やま',emoji:'⛰️'},{ch:'ゆ',word:'ゆき',emoji:'❄️'},
+    {ch:'よ',word:'よる',emoji:'🌃'} ]},
+  { key:'ra', color:'var(--coral)', chars:[
+    {ch:'ら',word:'らくだ',emoji:'🐫'},{ch:'り',word:'りんご',emoji:'🍎'},
+    {ch:'る',word:'るす',emoji:'🏠'},{ch:'れ',word:'れもん',emoji:'🍋'},
+    {ch:'ろ',word:'ろうそく',emoji:'🕯️'} ]},
+  { key:'wa', color:'var(--teal)', chars:[
+    {ch:'わ',word:'わに',emoji:'🐊'},
+    {ch:'を',note:'ぶんの なかで つかう もじだよ',emoji:'✋'},
+    {ch:'ん',note:'ことばの さいごに でてくる おとだよ',emoji:'🔚'} ]},
+];
+const ROW_LABEL = {};
+GOJUON.forEach(r => { ROW_LABEL[r.key] = r.chars.map(c=>c.ch).join('・'); });
+const ALL_CHARS = GOJUON.flatMap(r => r.chars.map(c => c.ch));
+
+const CHAR_INFO = {};
+GOJUON.forEach(r => r.chars.forEach(c => { CHAR_INFO[c.ch] = { ...c, row:r.key }; }));
+
+// にた かたちの もじ(まちがえやすい くみあわせ)
+const SIMILAR_GROUPS = [
+  ['め','ぬ','ね','わ'],
+  ['る','ろ'],
+  ['い','り'],
+  ['こ','に'],
+  ['つ','し'],
+  ['は','ほ'],
+  ['あ','お'],
+  ['な','た'],
+  ['く','へ'],
+  ['き','さ'],
+  ['を','わ'],
+  ['ま','も'],
+];
+const SIMILAR_MAP = {};
+SIMILAR_GROUPS.forEach(g => {
+  g.forEach(ch => {
+    SIMILAR_MAP[ch] = (SIMILAR_MAP[ch] || []).concat(g.filter(c => c !== ch));
+  });
+});
+
+function rowByKey(k){ return GOJUON.find(r => r.key===k); }
+
+// ことば よみ よう(たんごバンク)
+const WORDS = Object.values(CHAR_INFO).filter(info => info.word).map(info => ({ word: info.word, emoji: info.emoji }));
+
+// ぶん よみ よう(かんたんな 文)
+const SENTENCES = [
+  { text:'いぬが はしる。', question:'なにが はしりますか?', choices:['いぬ','ねこ','とり','くま'], answer:'いぬ' },
+  { text:'ねこが なく。', question:'なにが なきますか?', choices:['ねこ','うし','とり','ぶた'], answer:'ねこ' },
+  { text:'うさぎが はねる。', question:'なにが はねますか?', choices:['うさぎ','かめ','へび','さかな'], answer:'うさぎ' },
+  { text:'とりが そらを とぶ。', question:'なにが とびますか?', choices:['とり','いぬ','ねこ','うし'], answer:'とり' },
+  { text:'さかなが およぐ。', question:'なにが およぎますか?', choices:['さかな','とり','いぬ','うま'], answer:'さかな' },
+  { text:'ぞうが みずを のむ。', question:'ぞうは なにを のみますか?', choices:['みず','ジュース','おちゃ','ぎゅうにゅう'], answer:'みず' },
+  { text:'こどもが ほんを よむ。', question:'こどもは なにを よみますか?', choices:['ほん','しんぶん','てがみ','え'], answer:'ほん' },
+  { text:'おかあさんが りょうりを つくる。', question:'だれが りょうりを つくりますか?', choices:['おかあさん','おとうさん','おばあさん','せんせい'], answer:'おかあさん' },
+  { text:'たいようが ひかる。', question:'なにが ひかりますか?', choices:['たいよう','つき','ほし','でんき'], answer:'たいよう' },
+  { text:'はなが さく。', question:'なにが さきますか?', choices:['はな','き','くさ','つち'], answer:'はな' },
+];
+
+/* ================= おと ================= */
+let AC = null;
+function audio(){ if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return AC; }
+function tone(freq, dur, type, vol, delay){
+  const ctx = audio(); if(!ctx) return;
+  const t = ctx.currentTime + (delay||0);
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type||'sine'; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol||.12, t);
+  g.gain.exponentialRampToValueAtTime(.0001, t+dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t+dur+.05);
+}
+const sndClick   = () => tone(760,.05,'triangle',.10);
+const sndCorrect = () => { [523,659,784,1047].forEach((f,i)=>tone(f,.16,'sine',.13,i*.09)); };
+const sndWrong   = () => tone(196,.3,'sawtooth',.06);
+
+let jaVoice = null;
+function pickVoice(){
+  if(!window.speechSynthesis) return;
+  const voices = speechSynthesis.getVoices();
+  jaVoice = voices.find(v => v.lang === 'ja-JP') || voices.find(v => v.lang && v.lang.startsWith('ja')) || null;
+}
+if(window.speechSynthesis){
+  pickVoice();
+  speechSynthesis.onvoiceschanged = pickVoice;
+}
+function speak(text){
+  if(!window.speechSynthesis) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ja-JP';
+    u.rate = 0.75;
+    u.pitch = 1.1;
+    if(jaVoice) u.voice = jaVoice;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ================= がめん きょうつう ================= */
+const screenEl = () => document.getElementById('screen');
+const ri = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+/* ---- ホーム ---- */
+function showHome(){
+  const quizCount = Object.values(DB.quizBest).filter(v=>v>0).length;
+  const readCount = Object.values(DB.readBest).filter(v=>v>0).length;
+  const traceCount = Object.values(DB.traceDone).filter(v=>v).length;
+  const mixStars = DB.mixBest || 0;
+  const wordStars = DB.wordBest || 0;
+  const sentStars = DB.sentBest || 0;
+  screenEl().innerHTML = `
+    <div class="home-hero">
+      <span class="mascot">📝</span>
+      <div class="home-title"><span class="peta">ぺたぺた</span> ひらがな</div>
+      <div class="home-sub">きいて・みて・なぞって おぼえよう!</div>
+    </div>
+    <div class="mode-grid">
+      <button class="mode-btn" id="wordMode">
+        <span class="mode-icon" style="background:var(--coral)">🍎</span>
+        <span><span class="mode-name">ことばを よもう ${wordStars>0?'★'.repeat(wordStars):''}</span>
+        <div class="mode-desc">えを みて、ただしい「ことば」を よんで えらぼう(おとなし)</div></span>
+      </button>
+      <button class="mode-btn" id="sentMode">
+        <span class="mode-icon" style="background:var(--lav)">📖</span>
+        <span><span class="mode-name">ぶんを よもう ${sentStars>0?'★'.repeat(sentStars):''}</span>
+        <div class="mode-desc">みじかい「ぶん」を よんで、しつもんに こたえよう</div></span>
+      </button>
+      <button class="mode-btn" id="learnMode">
+        <span class="mode-icon" style="background:var(--teal)">🔊</span>
+        <span><span class="mode-name">きいて おぼえる</span>
+        <div class="mode-desc">もじを タップすると こえが きこえるよ。そのあと もんだいに ちょうせん!</div>
+        <div class="mode-progress">${quizCount} / ${GOJUON.length} ぎょう クリア</div></span>
+      </button>
+      <button class="mode-btn" id="readMode">
+        <span class="mode-icon" style="background:var(--sun); color:#7A5800">👀</span>
+        <span><span class="mode-name">みて よもう</span>
+        <div class="mode-desc">おとを きかずに、もじを みて どのことばか あててみよう</div>
+        <div class="mode-progress">${readCount} / ${GOJUON.length} ぎょう クリア</div></span>
+      </button>
+      <button class="mode-btn" id="traceMode">
+        <span class="mode-icon" style="background:var(--coral)">✍️</span>
+        <span><span class="mode-name">なぞって かく</span>
+        <div class="mode-desc">ゆびで もじを なぞって、かきかたに なれよう</div>
+        <div class="mode-progress">${traceCount} / ${GOJUON.length} ぎょう れんしゅう</div></span>
+      </button>
+      <button class="mode-btn" id="mixMode">
+        <span class="mode-icon" style="background:var(--teal)">🔀</span>
+        <span><span class="mode-name">もじ ミックス ${mixStars>0?'★'.repeat(mixStars):''}</span>
+        <div class="mode-desc">ぜんぶの ぎょうから ランダムに 12もん。にた もじも まざるよ!</div></span>
+      </button>
+    </div>`;
+  document.getElementById('wordMode').addEventListener('click', ()=>{ audio(); startWordQuiz(); });
+  document.getElementById('sentMode').addEventListener('click', ()=>{ audio(); startSentenceQuiz(); });
+  document.getElementById('learnMode').addEventListener('click', ()=>{ audio(); showRowSelect('learn'); });
+  document.getElementById('readMode').addEventListener('click', ()=>{ audio(); showRowSelect('read'); });
+  document.getElementById('traceMode').addEventListener('click', ()=>{ audio(); showRowSelect('trace'); });
+  document.getElementById('mixMode').addEventListener('click', ()=>{ audio(); startMixQuiz(); });
+}
+
+/* ---- ぎょう えらび ---- */
+function showRowSelect(kind){
+  const title = kind==='learn' ? 'きいて おぼえる' : kind==='read' ? 'みて よもう' : 'なぞって かく';
+  const tiles = GOJUON.map(r => {
+    const first = r.chars[0].ch;
+    let status = '';
+    if(kind==='learn'){
+      const best = DB.quizBest[r.key] || 0;
+      status = best>0 ? '⭐'.repeat(best) : 'まだ';
+    } else if(kind==='read'){
+      const best = DB.readBest[r.key] || 0;
+      status = best>0 ? '⭐'.repeat(best) : 'まだ';
+    } else {
+      status = DB.traceDone[r.key] ? '✅ できた' : 'まだ';
+    }
+    return `<button class="row-tile" data-row="${r.key}">
+      <span class="row-big" style="background:${r.color}">${first}</span>
+      <span class="row-label">${ROW_LABEL[r.key]}</span>
+      <span class="row-status">${status}</span>
+    </button>`;
+  }).join('');
+  screenEl().innerHTML = `
+    <div class="top-nav">
+      <button class="back-btn" id="back">←</button>
+      <h2>${title}</h2>
+    </div>
+    <div class="row-grid">${tiles}</div>`;
+  document.getElementById('back').addEventListener('click', showHome);
+  screenEl().querySelectorAll('.row-tile').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      audio();
+      if(kind==='learn') startFlash(b.dataset.row);
+      else if(kind==='read') startReadQuiz(b.dataset.row);
+      else startTrace(b.dataset.row);
+    });
+  });
+}
+
+/* ================= きいて おぼえる: フラッシュカード ================= */
+const F = { row:null, idx:0 };
+
+function startFlash(rowKey){
+  F.row = rowKey; F.idx = 0;
+  renderFlash();
+}
+function renderFlash(){
+  const row = rowByKey(F.row);
+  const item = row.chars[F.idx];
+  const dots = row.chars.map((_,i)=>
+    `<span class="fdot ${i<F.idx?'done':i===F.idx?'now':''}"></span>`).join('');
+  const caption = item.word
+    ? `<div class="flash-word">「${item.word}」の 「${item.ch}」</div>`
+    : `<div class="flash-note">${item.note}</div>`;
+  screenEl().innerHTML = `
+    <div class="top-nav">
+      <button class="back-btn" id="back">←</button>
+      <h2>きいて おぼえる</h2>
+    </div>
+    <div class="flash-wrap">
+      <div class="flash-dots">${dots}</div>
+      <div class="flash-card">
+        <div class="flash-char">${item.ch}</div>
+        <div class="flash-emoji">${item.emoji}</div>
+        ${caption}
+      </div>
+      <button class="speak-btn" id="speakBtn" aria-label="こえを きく">🔊</button>
+      <div class="flash-nav">
+        <button class="btn ghosty" id="prev" ${F.idx===0?'disabled':''}>← まえ</button>
+        <button class="btn coral" id="next">${F.idx===row.chars.length-1 ? 'もんだいへ →' : 'つぎへ →'}</button>
+      </div>
+    </div>`;
+  document.getElementById('back').addEventListener('click', ()=>showRowSelect('learn'));
+  document.getElementById('speakBtn').addEventListener('click', ()=>speak(item.ch));
+  document.getElementById('prev').addEventListener('click', ()=>{ sndClick(); F.idx--; renderFlash(); });
+  document.getElementById('next').addEventListener('click', ()=>{
+    sndClick();
+    if(F.idx === row.chars.length-1){ startQuiz(F.row); }
+    else{ F.idx++; renderFlash(); }
+  });
+  speak(item.ch);
+}
+
+/* ================= クイズ ================= */
+const Q = { row:null, order:[], idx:0, correct:0, locked:false };
+
+function startQuiz(rowKey){
+  const row = rowByKey(rowKey);
+  Q.row = rowKey;
+  Q.order = row.chars.map((_,i)=>i);
+  // shuffle
+  for(let i=Q.order.length-1;i>0;i--){ const j=ri(0,i); [Q.order[i],Q.order[j]]=[Q.order[j],Q.order[i]]; }
+  // 8問(文字数が少ない行はくり返す)
+  while(Q.order.length < 8){ Q.order.push(Q.order[ri(0,row.chars.length-1)]); }
+  Q.order = Q.order.slice(0,8);
+  Q.idx = 0; Q.correct = 0; Q.locked = false;
+  renderQuiz();
+}
+
+function makeChoices(correctCh){
+  const similar = (SIMILAR_MAP[correctCh] || []).filter(c => c !== correctCh);
+  const picks = [];
+  // にた かたちの もじを ゆうせんてきに いれる
+  const shuffledSimilar = [...similar];
+  for(let i=shuffledSimilar.length-1;i>0;i--){ const j=ri(0,i); [shuffledSimilar[i],shuffledSimilar[j]]=[shuffledSimilar[j],shuffledSimilar[i]]; }
+  shuffledSimilar.forEach(c => { if(picks.length < 3 && !picks.includes(c)) picks.push(c); });
+  // たりない ぶんは ランダムで うめる
+  const pool = ALL_CHARS.filter(c => c !== correctCh && !picks.includes(c));
+  while(picks.length < 3 && pool.length){
+    const c = pool[ri(0, pool.length-1)];
+    if(!picks.includes(c)) picks.push(c);
+  }
+  const all = [...picks, correctCh];
+  for(let i=all.length-1;i>0;i--){ const j=ri(0,i); [all[i],all[j]]=[all[j],all[i]]; }
+  return all;
+}
+
+function renderQuiz(){
+  const row = rowByKey(Q.row);
+  const item = row.chars[Q.order[Q.idx]];
+  const choices = makeChoices(item.ch);
+  const dots = Array.from({length:8}, (_,i)=>
+    `<span class="pdot ${i<Q.idx?'done':i===Q.idx?'now':''}"></span>`).join('');
+  screenEl().innerHTML = `
+    <div class="quiz-head">
+      <button class="back-btn" id="back">←</button>
+      <div class="progress">${dots}</div>
+      <div style="width:44px"></div>
+    </div>
+    <div class="quiz-prompt">
+      <div class="quiz-prompt-label">きこえた もじは どれ?</div>
+      <button class="speak-btn" id="replay" aria-label="もういちど きく">🔊</button>
+    </div>
+    <div class="choice-grid" id="choices">
+      ${choices.map(c => `<button class="choice-btn" data-ch="${c}">${c}</button>`).join('')}
+    </div>`;
+  document.getElementById('back').addEventListener('click', ()=>showRowSelect('learn'));
+  document.getElementById('replay').addEventListener('click', ()=>speak(item.ch));
+  document.querySelectorAll('.choice-btn').forEach(b=>{
+    b.addEventListener('click', ()=>onChoice(b, item.ch));
+  });
+  Q.locked = false;
+  speak(item.ch);
+}
+
+function onChoice(btn, correctCh){
+  if(Q.locked) return;
+  Q.locked = true;
+  const picked = btn.dataset.ch;
+  const ok = picked === correctCh;
+  if(ok){ Q.correct++; sndCorrect(); btn.classList.add('correct'); }
+  else{ sndWrong(); btn.classList.add('wrong');
+    document.querySelectorAll('.choice-btn').forEach(b=>{ if(b.dataset.ch===correctCh) b.classList.add('correct'); });
+  }
+  document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+  setTimeout(()=>{
+    Q.idx++;
+    if(Q.idx >= 8) showQuizResult();
+    else renderQuiz();
+  }, ok ? 1100 : 1800);
+}
+
+function showQuizResult(){
+  const stars = Q.correct >= 7 ? 3 : Q.correct >= 5 ? 2 : Q.correct >= 3 ? 1 : 0;
+  if(!DB.quizBest[Q.row] || stars > DB.quizBest[Q.row]) DB.quizBest[Q.row] = stars;
+  saveStore();
+  const msg = stars===3 ? 'パーフェクト! すごい!!'
+            : stars===2 ? 'とっても じょうず!'
+            : stars===1 ? 'よく がんばったね!'
+            : 'つぎは きっと できるよ!';
+  const starStr = stars>0 ? Array.from({length:stars},()=>'<span>⭐</span>').join('') : '<span>🌱</span>';
+  screenEl().innerHTML = `
+    <div class="result card">
+      <div style="font-size:44px">${stars===3?'🏆':stars>=1?'🎉':'💪'}</div>
+      <div class="big-stars">${starStr}</div>
+      <div class="result-msg">${msg}</div>
+      <div class="result-score">8もん中 ${Q.correct}もん せいかい</div>
+      <button class="btn coral" id="again">もういちど</button>
+      <button class="btn teal" id="rows">ほかの ぎょうへ</button>
+      <button class="btn ghosty" id="home">ホームに もどる</button>
+    </div>`;
+  if(stars>=2) sndCorrect();
+  document.getElementById('again').addEventListener('click', ()=>startFlash(Q.row));
+  document.getElementById('rows').addEventListener('click', ()=>showRowSelect('learn'));
+  document.getElementById('home').addEventListener('click', showHome);
+}
+
+/* ================= みて よもう(おとなしで よむ) ================= */
+const RD = { row:null, order:[], idx:0, correct:0, locked:false };
+
+function startReadQuiz(rowKey){
+  const row = rowByKey(rowKey);
+  // ことばが ある もじだけを もんだいに する(を・ん は のぞく)
+  const eligible = row.chars.map((_,i)=>i).filter(i => row.chars[i].word);
+  const base = eligible.length ? eligible : row.chars.map((_,i)=>i);
+  RD.row = rowKey;
+  RD.order = [...base];
+  for(let i=RD.order.length-1;i>0;i--){ const j=ri(0,i); [RD.order[i],RD.order[j]]=[RD.order[j],RD.order[i]]; }
+  while(RD.order.length < 8){ RD.order.push(base[ri(0, base.length-1)]); }
+  RD.order = RD.order.slice(0,8);
+  RD.idx = 0; RD.correct = 0; RD.locked = false;
+  renderReadQuiz();
+}
+
+function renderReadQuiz(){
+  const row = rowByKey(RD.row);
+  const item = row.chars[RD.order[RD.idx]];
+  const choiceChars = makeChoices(item.ch);
+  const dots = Array.from({length:8}, (_,i)=>
+    `<span class="pdot ${i<RD.idx?'done':i===RD.idx?'now':''}"></span>`).join('');
+  screenEl().innerHTML = `
+    <div class="quiz-head">
+      <button class="back-btn" id="back">←</button>
+      <div class="progress">${dots}</div>
+      <div style="width:44px"></div>
+    </div>
+    <div class="quiz-prompt">
+      <div class="quiz-prompt-label">この もじは どれ?</div>
+      <div class="flash-char" style="font-size:90px">${item.ch}</div>
+    </div>
+    <div class="choice-grid" id="choices">
+      ${choiceChars.map(c => {
+        const info = CHAR_INFO[c];
+        const label = info.word || info.ch;
+        return `<button class="choice-btn" data-ch="${c}" style="font-size:16px; display:flex; flex-direction:column; gap:6px; align-items:center; padding:16px 6px;">
+          <span style="font-size:32px">${info.emoji}</span>
+          <span>${escapeHTML(label)}</span>
+        </button>`;
+      }).join('')}
+    </div>`;
+  document.getElementById('back').addEventListener('click', ()=>showRowSelect('read'));
+  document.querySelectorAll('.choice-btn').forEach(b=>{
+    b.addEventListener('click', ()=>onReadChoice(b, item.ch));
+  });
+  RD.locked = false;
+}
+
+function onReadChoice(btn, correctCh){
+  if(RD.locked) return;
+  RD.locked = true;
+  const picked = btn.dataset.ch;
+  const ok = picked === correctCh;
+  if(ok){ RD.correct++; sndCorrect(); btn.classList.add('correct'); }
+  else{ sndWrong(); btn.classList.add('wrong');
+    document.querySelectorAll('.choice-btn').forEach(b=>{ if(b.dataset.ch===correctCh) b.classList.add('correct'); });
+  }
+  document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+  speak(correctCh);
+  setTimeout(()=>{
+    RD.idx++;
+    if(RD.idx >= 8) showReadResult();
+    else renderReadQuiz();
+  }, ok ? 1200 : 2000);
+}
+
+function showReadResult(){
+  const stars = RD.correct >= 7 ? 3 : RD.correct >= 5 ? 2 : RD.correct >= 3 ? 1 : 0;
+  if(!DB.readBest[RD.row] || stars > DB.readBest[RD.row]) DB.readBest[RD.row] = stars;
+  saveStore();
+  const msg = stars===3 ? 'パーフェクト! すごい!!'
+            : stars===2 ? 'とっても じょうず!'
+            : stars===1 ? 'よく がんばったね!'
+            : 'つぎは きっと できるよ!';
+  const starStr = stars>0 ? Array.from({length:stars},()=>'<span>⭐</span>').join('') : '<span>🌱</span>';
+  screenEl().innerHTML = `
+    <div class="result card">
+      <div style="font-size:44px">${stars===3?'🏆':stars>=1?'🎉':'💪'}</div>
+      <div class="big-stars">${starStr}</div>
+      <div class="result-msg">${msg}</div>
+      <div class="result-score">8もん中 ${RD.correct}もん せいかい</div>
+      <button class="btn coral" id="again">もういちど</button>
+      <button class="btn teal" id="rows">ほかの ぎょうへ</button>
+      <button class="btn ghosty" id="home">ホームに もどる</button>
+    </div>`;
+  if(stars>=2) sndCorrect();
+  document.getElementById('again').addEventListener('click', ()=>startReadQuiz(RD.row));
+  document.getElementById('rows').addEventListener('click', ()=>showRowSelect('read'));
+  document.getElementById('home').addEventListener('click', showHome);
+}
+
+/* ================= ぜんぶ ミックス ================= */
+const MX = { order:[], idx:0, correct:0, locked:false };
+
+function startMixQuiz(){
+  const idxs = ALL_CHARS.map((_,i)=>i);
+  for(let i=idxs.length-1;i>0;i--){ const j=ri(0,i); [idxs[i],idxs[j]]=[idxs[j],idxs[i]]; }
+  MX.order = idxs.slice(0,12);
+  MX.idx = 0; MX.correct = 0; MX.locked = false;
+  renderMixQuiz();
+}
+
+function renderMixQuiz(){
+  const ch = ALL_CHARS[MX.order[MX.idx]];
+  const choices = makeChoices(ch);
+  const dots = Array.from({length:12}, (_,i)=>
+    `<span class="pdot ${i<MX.idx?'done':i===MX.idx?'now':''}"></span>`).join('');
+  screenEl().innerHTML = `
+    <div class="quiz-head">
+      <button class="back-btn" id="back">←</button>
+      <div class="progress">${dots}</div>
+      <div style="width:44px"></div>
+    </div>
+    <div class="quiz-prompt">
+      <div class="quiz-prompt-label">きこえた もじは どれ?</div>
+      <button class="speak-btn" id="replay" aria-label="もういちど きく">🔊</button>
+    </div>
+    <div class="choice-grid" id="choices">
+      ${choices.map(c => `<button class="choice-btn" data-ch="${c}">${c}</button>`).join('')}
+    </div>`;
+  document.getElementById('back').addEventListener('click', showHome);
+  document.getElementById('replay').addEventListener('click', ()=>speak(ch));
+  document.querySelectorAll('.choice-btn').forEach(b=>{
+    b.addEventListener('click', ()=>onMixChoice(b, ch));
+  });
+  MX.locked = false;
+  speak(ch);
+}
+
+function onMixChoice(btn, correctCh){
+  if(MX.locked) return;
+  MX.locked = true;
+  const picked = btn.dataset.ch;
+  const ok = picked === correctCh;
+  if(ok){ MX.correct++; sndCorrect(); btn.classList.add('correct'); }
+  else{ sndWrong(); btn.classList.add('wrong');
+    document.querySelectorAll('.choice-btn').forEach(b=>{ if(b.dataset.ch===correctCh) b.classList.add('correct'); });
+  }
+  document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+  setTimeout(()=>{
+    MX.idx++;
+    if(MX.idx >= 12) showMixResult();
+    else renderMixQuiz();
+  }, ok ? 1100 : 1800);
+}
+
+function showMixResult(){
+  const stars = MX.correct >= 11 ? 3 : MX.correct >= 8 ? 2 : MX.correct >= 5 ? 1 : 0;
+  if(stars > (DB.mixBest||0)) DB.mixBest = stars;
+  saveStore();
+  const msg = stars===3 ? 'パーフェクト! すごい!!'
+            : stars===2 ? 'とっても じょうず!'
+            : stars===1 ? 'よく がんばったね!'
+            : 'つぎは きっと できるよ!';
+  const starStr = stars>0 ? Array.from({length:stars},()=>'<span>⭐</span>').join('') : '<span>🌱</span>';
+  screenEl().innerHTML = `
+    <div class="result card">
+      <div style="font-size:44px">${stars===3?'🏆':stars>=1?'🎉':'💪'}</div>
+      <div class="big-stars">${starStr}</div>
+      <div class="result-msg">${msg}</div>
+      <div class="result-score">12もん中 ${MX.correct}もん せいかい</div>
+      <button class="btn coral" id="again">もういちど</button>
+      <button class="btn ghosty" id="home">ホームに もどる</button>
+    </div>`;
+  if(stars>=2) sndCorrect();
+  document.getElementById('again').addEventListener('click', startMixQuiz);
+  document.getElementById('home').addEventListener('click', showHome);
+}
+
+/* ================= ことばを よもう ================= */
+const WD = { order:[], idx:0, correct:0, locked:false };
+
+function startWordQuiz(){
+  const idxs = WORDS.map((_,i)=>i);
+  for(let i=idxs.length-1;i>0;i--){ const j=ri(0,i); [idxs[i],idxs[j]]=[idxs[j],idxs[i]]; }
+  WD.order = idxs.slice(0,10);
+  WD.idx = 0; WD.correct = 0; WD.locked = false;
+  renderWordQuiz();
+}
+
+function makeWordChoices(correctWord){
+  const pool = WORDS.filter(w => w.word !== correctWord).map(w => w.word);
+  const picks = [];
+  while(picks.length < 3 && pool.length){
+    const w = pool[ri(0, pool.length-1)];
+    if(!picks.includes(w)) picks.push(w);
+  }
+  const all = [...picks, correctWord];
+  for(let i=all.length-1;i>0;i--){ const j=ri(0,i); [all[i],all[j]]=[all[j],all[i]]; }
+  return all;
+}
+
+function renderWordQuiz(){
+  const item = WORDS[WD.order[WD.idx]];
+  const choices = makeWordChoices(item.word);
+  const dots = Array.from({length:10}, (_,i)=>
+    `<span class="pdot ${i<WD.idx?'done':i===WD.idx?'now':''}"></span>`).join('');
+  screenEl().innerHTML = `
+    <div class="quiz-head">
+      <button class="back-btn" id="back">←</button>
+      <div class="progress">${dots}</div>
+      <div style="width:44px"></div>
+    </div>
+    <div class="quiz-prompt">
+      <div class="quiz-prompt-label">この えは なんて よむ?</div>
+      <div style="font-size:76px">${item.emoji}</div>
+    </div>
+    <div class="choice-grid" id="choices">
+      ${choices.map(w => `<button class="choice-btn" data-w="${escapeHTML(w)}" style="font-size:24px;">${escapeHTML(w)}</button>`).join('')}
+    </div>`;
+  document.getElementById('back').addEventListener('click', showHome);
+  document.querySelectorAll('.choice-btn').forEach(b=>{
+    b.addEventListener('click', ()=>onWordChoice(b, item.word));
+  });
+  WD.locked = false;
+}
+
+function onWordChoice(btn, correctWord){
+  if(WD.locked) return;
+  WD.locked = true;
+  const picked = btn.dataset.w;
+  const ok = picked === correctWord;
+  if(ok){ WD.correct++; sndCorrect(); btn.classList.add('correct'); }
+  else{ sndWrong(); btn.classList.add('wrong');
+    document.querySelectorAll('.choice-btn').forEach(b=>{ if(b.dataset.w===correctWord) b.classList.add('correct'); });
+  }
+  document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+  speak(correctWord);
+  setTimeout(()=>{
+    WD.idx++;
+    if(WD.idx >= 10) showWordResult();
+    else renderWordQuiz();
+  }, ok ? 1200 : 2000);
+}
+
+function showWordResult(){
+  const stars = WD.correct >= 9 ? 3 : WD.correct >= 7 ? 2 : WD.correct >= 4 ? 1 : 0;
+  if(stars > (DB.wordBest||0)) DB.wordBest = stars;
+  saveStore();
+  const msg = stars===3 ? 'パーフェクト! すごい!!'
+            : stars===2 ? 'とっても じょうず!'
+            : stars===1 ? 'よく がんばったね!'
+            : 'つぎは きっと できるよ!';
+  const starStr = stars>0 ? Array.from({length:stars},()=>'<span>⭐</span>').join('') : '<span>🌱</span>';
+  screenEl().innerHTML = `
+    <div class="result card">
+      <div style="font-size:44px">${stars===3?'🏆':stars>=1?'🎉':'💪'}</div>
+      <div class="big-stars">${starStr}</div>
+      <div class="result-msg">${msg}</div>
+      <div class="result-score">10もん中 ${WD.correct}もん せいかい</div>
+      <button class="btn coral" id="again">もういちど</button>
+      <button class="btn ghosty" id="home">ホームに もどる</button>
+    </div>`;
+  if(stars>=2) sndCorrect();
+  document.getElementById('again').addEventListener('click', startWordQuiz);
+  document.getElementById('home').addEventListener('click', showHome);
+}
+
+/* ================= ぶんを よもう ================= */
+const SD = { order:[], idx:0, correct:0, locked:false };
+
+function startSentenceQuiz(){
+  const idxs = SENTENCES.map((_,i)=>i);
+  for(let i=idxs.length-1;i>0;i--){ const j=ri(0,i); [idxs[i],idxs[j]]=[idxs[j],idxs[i]]; }
+  SD.order = idxs;
+  SD.idx = 0; SD.correct = 0; SD.locked = false;
+  renderSentenceQuiz();
+}
+
+function renderSentenceQuiz(){
+  const s = SENTENCES[SD.order[SD.idx]];
+  const total = SD.order.length;
+  const dots = Array.from({length:total}, (_,i)=>
+    `<span class="pdot ${i<SD.idx?'done':i===SD.idx?'now':''}"></span>`).join('');
+  screenEl().innerHTML = `
+    <div class="quiz-head">
+      <button class="back-btn" id="back">←</button>
+      <div class="progress">${dots}</div>
+      <div style="width:44px"></div>
+    </div>
+    <div class="quiz-prompt">
+      <div style="font-size:26px; line-height:1.6;">${escapeHTML(s.text)}</div>
+    </div>
+    <div class="quiz-prompt" style="padding:14px 12px; margin-top:-4px;">
+      <div class="quiz-prompt-label" style="margin-bottom:0;">${escapeHTML(s.question)}</div>
+    </div>
+    <div class="choice-grid" id="choices" style="margin-top:12px;">
+      ${s.choices.map(c => `<button class="choice-btn" data-c="${escapeHTML(c)}" style="font-size:22px;">${escapeHTML(c)}</button>`).join('')}
+    </div>`;
+  document.getElementById('back').addEventListener('click', showHome);
+  document.querySelectorAll('.choice-btn').forEach(b=>{
+    b.addEventListener('click', ()=>onSentenceChoice(b, s.answer));
+  });
+  SD.locked = false;
+}
+
+function onSentenceChoice(btn, correctAns){
+  if(SD.locked) return;
+  SD.locked = true;
+  const picked = btn.dataset.c;
+  const ok = picked === correctAns;
+  if(ok){ SD.correct++; sndCorrect(); btn.classList.add('correct'); }
+  else{ sndWrong(); btn.classList.add('wrong');
+    document.querySelectorAll('.choice-btn').forEach(b=>{ if(b.dataset.c===correctAns) b.classList.add('correct'); });
+  }
+  document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+  setTimeout(()=>{
+    SD.idx++;
+    if(SD.idx >= SD.order.length) showSentenceResult();
+    else renderSentenceQuiz();
+  }, ok ? 1200 : 2000);
+}
+
+function showSentenceResult(){
+  const total = SD.order.length;
+  const stars = SD.correct >= total-1 ? 3 : SD.correct >= Math.ceil(total*0.7) ? 2 : SD.correct >= Math.ceil(total*0.4) ? 1 : 0;
+  if(stars > (DB.sentBest||0)) DB.sentBest = stars;
+  saveStore();
+  const msg = stars===3 ? 'パーフェクト! すごい!!'
+            : stars===2 ? 'とっても じょうず!'
+            : stars===1 ? 'よく がんばったね!'
+            : 'つぎは きっと できるよ!';
+  const starStr = stars>0 ? Array.from({length:stars},()=>'<span>⭐</span>').join('') : '<span>🌱</span>';
+  screenEl().innerHTML = `
+    <div class="result card">
+      <div style="font-size:44px">${stars===3?'🏆':stars>=1?'🎉':'💪'}</div>
+      <div class="big-stars">${starStr}</div>
+      <div class="result-msg">${msg}</div>
+      <div class="result-score">${total}もん中 ${SD.correct}もん せいかい</div>
+      <button class="btn coral" id="again">もういちど</button>
+      <button class="btn ghosty" id="home">ホームに もどる</button>
+    </div>`;
+  if(stars>=2) sndCorrect();
+  document.getElementById('again').addEventListener('click', startSentenceQuiz);
+  document.getElementById('home').addEventListener('click', showHome);
+}
+
+/* ================= なぞって かく ================= */
+const TR = { row:null, idx:0, drawing:false, lastX:0, lastY:0, inked:0 };
+
+function startTrace(rowKey){
+  TR.row = rowKey; TR.idx = 0;
+  renderTrace();
+}
+
+function renderTrace(){
+  const row = rowByKey(TR.row);
+  const item = row.chars[TR.idx];
+  const dots = row.chars.map((_,i)=>
+    `<span class="fdot ${i<TR.idx?'done':i===TR.idx?'now':''}"></span>`).join('');
+  const caption = item.word ? `「${item.word}」の 「${item.ch}」` : item.note;
+  screenEl().innerHTML = `
+    <div class="top-nav">
+      <button class="back-btn" id="back">←</button>
+      <h2>なぞって かく</h2>
+    </div>
+    <div class="trace-wrap">
+      <div class="flash-dots">${dots}</div>
+      <div class="trace-stage">
+        <div class="trace-guide">${item.ch}</div>
+        <canvas class="trace-canvas" id="traceCanvas" width="280" height="280"></canvas>
+      </div>
+      <div class="trace-word">${caption}</div>
+      <div class="trace-actions">
+        <button class="btn ghosty" id="clear">けす</button>
+        <button class="btn coral" id="next">${TR.idx===row.chars.length-1 ? 'かんせい!' : 'できた! つぎへ'}</button>
+      </div>
+    </div>`;
+  document.getElementById('back').addEventListener('click', ()=>showRowSelect('trace'));
+  document.getElementById('clear').addEventListener('click', ()=>{ sndClick(); clearCanvas(); });
+  document.getElementById('next').addEventListener('click', ()=>{
+    sndClick();
+    if(TR.idx === row.chars.length-1){
+      DB.traceDone[TR.row] = true;
+      saveStore();
+      showTraceDone();
+    } else {
+      TR.idx++;
+      renderTrace();
+    }
+  });
+  setupCanvas();
+  speak(item.ch);
+}
+
+let traceCtx = null;
+function clearCanvas(){
+  const canvas = document.getElementById('traceCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+function setupCanvas(){
+  const canvas = document.getElementById('traceCanvas');
+  if(!canvas) return;
+  traceCtx = canvas.getContext('2d');
+  traceCtx.lineWidth = 14;
+  traceCtx.lineCap = 'round';
+  traceCtx.lineJoin = 'round';
+  traceCtx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--coral').trim();
+
+  function pos(e){
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const cx = (e.touches ? e.touches[0].clientX : e.clientX);
+    const cy = (e.touches ? e.touches[0].clientY : e.clientY);
+    return { x:(cx-rect.left)*scaleX, y:(cy-rect.top)*scaleY };
+  }
+  function start(e){
+    e.preventDefault();
+    TR.drawing = true;
+    const p = pos(e);
+    TR.lastX = p.x; TR.lastY = p.y;
+    traceCtx.beginPath();
+    traceCtx.arc(p.x, p.y, 7, 0, Math.PI*2);
+    traceCtx.fillStyle = traceCtx.strokeStyle;
+    traceCtx.fill();
+  }
+  function move(e){
+    if(!TR.drawing) return;
+    e.preventDefault();
+    const p = pos(e);
+    traceCtx.beginPath();
+    traceCtx.moveTo(TR.lastX, TR.lastY);
+    traceCtx.lineTo(p.x, p.y);
+    traceCtx.stroke();
+    TR.lastX = p.x; TR.lastY = p.y;
+  }
+  function end(){ TR.drawing = false; }
+
+  canvas.addEventListener('mousedown', start);
+  canvas.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+  canvas.addEventListener('touchstart', start, {passive:false});
+  canvas.addEventListener('touchmove', move, {passive:false});
+  canvas.addEventListener('touchend', end);
+}
+
+function showTraceDone(){
+  screenEl().innerHTML = `
+    <div class="result card">
+      <div style="font-size:48px">✍️✨</div>
+      <div class="big-stars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
+      <div class="result-msg">なぞりがき かんせい!</div>
+      <div class="result-score">よく がんばったね。なんかいでも れんしゅう しよう!</div>
+      <button class="btn coral" id="again">もういちど なぞる</button>
+      <button class="btn teal" id="rows">ほかの ぎょうへ</button>
+      <button class="btn ghosty" id="home">ホームに もどる</button>
+    </div>`;
+  sndCorrect();
+  document.getElementById('again').addEventListener('click', ()=>startTrace(TR.row));
+  document.getElementById('rows').addEventListener('click', ()=>showRowSelect('trace'));
+  document.getElementById('home').addEventListener('click', showHome);
+}
+
+/* ================= きどう ================= */
+showHome();
+</script>
+</body>
+</html>
